@@ -6,13 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
-    protected $fillable = ['name', 'description', 'duration', 'fee', 'difficulty', 'is_active'];
+    protected $fillable = ['name', 'description', 'duration']; // never user_id
 
-    protected function casts(): array
+    public function user()
     {
-        return [
-            'is_active' => 'boolean',
-            'fee'       => 'decimal:2',
-        ];
+        return $this->belongsTo(User::class);
     }
 }

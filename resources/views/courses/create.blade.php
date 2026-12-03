@@ -1,9 +1,8 @@
-<x-layouts.app title="Create Course">
-    <h1>Create Course</h1>
-    <form action="{{ route('courses.store') }}" method="POST">
+@extends('layouts.app')
+@section('content')
+    <h1>New course</h1>
+    <form method="POST" action="{{ route('courses.store') }}">
         @csrf
-        <x-courses.form :course="new \App\Models\Course(['is_active' => true])" />
-        <button type="submit" class="btn">Create Course</button>
-        <a href="{{ route('courses.index') }}">Cancel</a>
+        @include('courses._form')
     </form>
-</x-layouts.app>
+@endsection
